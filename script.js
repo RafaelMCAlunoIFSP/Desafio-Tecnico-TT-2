@@ -12,6 +12,8 @@ const textoLicao = document.getElementById("texto");
 const mensagem = document.getElementById("mensagem");
 const containerMesangem = document.getElementById("container-mensagem");
 const ilustracaoQuiz = document.getElementById("ilustracao-quiz");
+const barraProgressoContainer = document.getElementById("barra-progresso-container");
+const barraProgressoPreenchimento = document.getElementById("barra-progresso-preenchimento");
 
 const perguntas = [
     {
@@ -62,6 +64,15 @@ function iniciarQuiz() {
     renderizarPergunta();
 }
 
+function atualizarBarraProgresso(concluido = false) {
+    const porcentagem = concluido
+        ? 100
+        : Math.round(((questaoAtual + 1) / perguntas.length) * 100);
+
+    barraProgressoPreenchimento.style.width = `${porcentagem}%`;
+    barraProgressoContainer.setAttribute("aria-valuenow", porcentagem);
+}
+
 function renderizarPergunta() {
     const itemAtual = perguntas[questaoAtual];
 
@@ -73,6 +84,8 @@ function renderizarPergunta() {
     mensagem.textContent = "";
     containerMesangem.classList.add("escondido");
     ilustracaoQuiz.setAttribute("aria-label", itemAtual.texto_alternativo);
+
+    atualizarBarraProgresso();
 
     const botoesOpcoes = [];
 
@@ -134,6 +147,8 @@ function mostrarResultado() {
     const totalAcertos = perguntas.reduce((total, item, i) => {
         return respostasUsuario[i] === item.correta ? total + 1 : total;
     }, 0);
+
+    atualizarBarraProgresso();
 
     pontuacaoFinalEl.textContent = `${totalAcertos} de ${perguntas.length}`;
     containerAcertos.innerHTML = "";
