@@ -1,6 +1,19 @@
 # Desafio Técnico TT-2
 
-## Instruções para abrir ou rodar o projeto;
+## Instruções para abrir ou rodar o projeto
+
+1. Baixe ou clone o repositório do GitHub no o seu computador.
+2. Entre na pasta do projeto no explorador de arquivos.
+3. Abra o arquivo `index.html` utilizando um navegador.
+
+---
+
+1. No repositório do projeto no GitHub, vá em Settings (Configurações) -> Pages (menu lateral esquerdo).
+2. Em Build and deployment -> Source, deixe Deploy from a branch.
+3. Em Branch, selecione main e a pasta / (root), depois clique em Save.
+4. Após alguns instantes, o próprio GitHub exibirá o link público do seu site no topo dessa página.
+
+---
 
 ## Decisões tomadas;
 
