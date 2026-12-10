@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -21,8 +21,9 @@
             <div class="quiz">
                 <div class="esquerda">
                     <h1>Necessidade ou desejo?</h1>
-                    <div class="imagem">ilustração</div>
-                    <p id="texto-alternativo"></p>
+                    <div id="ilustracao-quiz" class="imagem" role="img" aria-label="Ilustração da lição">
+                        <span aria-hidden="true">ilustração</span>
+                    </div>
                     <p id="texto"></p>
                 </div>
                 <div class="direita">
@@ -39,8 +40,11 @@
 
         <section id="tela-resultado" class="escondido">
             <div class="resultado">
-                <h2>Resultado Final</h2>
-                <p id="pontuacao-final"></p>
+                <div role="img" aria-label="Ícone de conquista" class="icone-conquista">
+                    <span aria-hidden="true">Ícone conquista</span>
+                </div>
+                <h1 id="pontuacao-final"></h1>
+                <p>acertos no quiz</p>
                 <div id="container-acertos" class="acertos"></div>
                 <button id="btn-continuar-trilha">Continuar a trilha</button>
                 <button id="btn-recomecar">Refazer o quiz</button>

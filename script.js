@@ -11,7 +11,7 @@ const containerAcertos = document.getElementById("container-acertos");
 const textoLicao = document.getElementById("texto");
 const mensagem = document.getElementById("mensagem");
 const containerMesangem = document.getElementById("container-mensagem");
-const textoAlternativo = document.getElementById("texto-alternativo");
+const ilustracaoQuiz = document.getElementById("ilustracao-quiz");
 
 const perguntas = [
     {
@@ -72,7 +72,7 @@ function renderizarPergunta() {
     containerOpcoesEl.innerHTML = "";
     mensagem.textContent = "";
     containerMesangem.classList.add("escondido");
-    textoAlternativo.textContent = `Texto alternativo: ${itemAtual.texto_alternativo}`;
+    ilustracaoQuiz.setAttribute("aria-label", itemAtual.texto_alternativo);
 
     const botoesOpcoes = [];
 
@@ -119,7 +119,7 @@ function mostrarResultado() {
         return respostasUsuario[i] === item.correta ? total + 1 : total;
     }, 0);
 
-    pontuacaoFinalEl.textContent = `Você acertou ${totalAcertos} de ${perguntas.length} perguntas.`;
+    pontuacaoFinalEl.textContent = `${totalAcertos} de ${perguntas.length}`;
     containerAcertos.innerHTML = "";
 
     perguntas.forEach((item, i) => {
