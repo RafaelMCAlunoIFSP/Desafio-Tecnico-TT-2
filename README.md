@@ -2,30 +2,30 @@
 
 ## Instruções para abrir ou rodar o projeto
 
+1. Acesse esse link do Github Pages: https://rafaelmcalunoifsp.github.io/Desafio-Tecnico-TT-2/
+
+OU
+
 1. Baixe ou clone o repositório do GitHub no o seu computador.
 2. Entre na pasta do projeto no explorador de arquivos.
 3. Abra o arquivo `index.html` utilizando um navegador.
 
----
-
-1. No repositório do projeto no GitHub, vá em Deployments na direita da tela.
-2. Clique em "github-pages" e será redirecionado para outra aba.
-3. Nessa outra aba, acesse esse link: https://rafaelmcalunoifsp.github.io/Desafio-Tecnico-TT-2/
-
----
-
 ## Decisões tomadas
 
 * **Arquitetura em Single Page Application**
+* **Estrutura de dados baseada em uma Array de dicionários**
 * **Responsividade em computador e celular**
 * **Integridade com o mockup**
+
+## Melhorias de acessibilidade (Parte 2)
+
+* **Idioma de página definida para pt-BR**
 * **Títulos alternativos em imagens e ícones**
 * **Rótulos e regiões identificadas nos elementos**
 * **Navegação por teclado na tela de Quiz**
+* **Feedback visual e contraste na resposta**
 
-## Melhorias de acessibilidade (Parte 2);
-
-## Relatório de testes (Parte 3);
+## Relatório de testes (Parte 3)
 
 **Defeito 1**: Calculo estimado errado
 
@@ -97,8 +97,6 @@ descentralizados.
 **Gravidade**: 
 
 **Dispositivo/Navegador usado**: 
-
----
 
 ## Declaração de uso de inteligência artificial
 Usei IA neste desafio? (X) Sim ( ) Não
