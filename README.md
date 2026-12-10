@@ -6,7 +6,7 @@
 
 OU
 
-1. Baixe ou clone o repositório do GitHub no o seu computador.
+1. Baixe ou clone o repositório do GitHub no seu computador.
 2. Entre na pasta do projeto no explorador de arquivos.
 3. Abra o arquivo `index.html` utilizando um navegador.
 
@@ -44,7 +44,7 @@ como a quantidade de dinheiro que guarda por semana, por fim, clique em "Calcula
 
 **Defeito 2**: Semanas Infinitas
 
-**Passo a passo**: Adicione um nome à meta, coloque qualquer valor maior que 0 como meta, adicione "0" como valor guardado por semana
+**Passo a passo**: Adicione "Fone de Ouvido" como nome à meta, coloque qualquer valor maior que 0 como meta, adicione "0" como valor guardado por semana
 e aperte em "Calcular".
 
 **Resultado esperado**: Guardando R$ 0,00 por semana, você não será capaz de atingir a meta.
@@ -107,6 +107,8 @@ Usei IA neste desafio? (X) Sim ( ) Não
 | Parte 1 | Gemini 4 Hydrogen | Ideia de seções com classe "escondida" no JavaScript | Conferi como se usava a propriedade `display: none` no CSS e JS para não criar mais arquivos HTML. |
 
 | Parte 1 | Gemini 4 Hydrogen | Otimização da lógica de guardar dados de respostas | Mudei a lógica de armazenamento das respostas para evitar um código poluído. |
+
+| Parte 1 | Gemini 4 Hydrogen | Adicionar barra de progresso no Header | Conferi como era feito uma barra de progresso em tempo real e adicionei nas telas. |
 
 | Parte 2 | Gemini 4 Hydrogen | Entender títulos alternativos nos elementos | Conferi o que eram títulos alternativos, como se aplicava no HTML e como se alterava com dados existentes no JS |
 
