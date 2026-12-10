@@ -17,7 +17,7 @@
     </header>
 
     <main>
-        <section id="tela-quiz">
+        <section id="tela-quiz" aria-labelledby="titulo-quiz">
             <div class="quiz">
                 <div class="esquerda">
                     <h1>Necessidade ou desejo?</h1>
@@ -29,8 +29,8 @@
                 <div class="direita">
                     <h3 id="progresso"></h3>
                     <h3 id="texto-pergunta"></h3>
-                    <div id="container-opcoes" class="opcoes"></div>
-                    <div id="container-mensagem" class="escondido">
+                    <div id="container-opcoes" class="opcoes" role="group" aria-label="Alternativas da pergunta"></div>
+                    <div id="container-mensagem" class="escondido" aria-live="polite">
                         <p id="mensagem"></p>
                     </div>
                     <button id="proxima-pergunta" class="escondido">Próxima pergunta</button>

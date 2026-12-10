@@ -80,6 +80,21 @@ function renderizarPergunta() {
         const botao = document.createElement("button");
         botao.type = "button";
         botao.textContent = opcaoTexto;
+        botao.setAttribute(
+            "aria-label",
+            `Alternativa ${indiceOpcao + 1} de ${itemAtual.alternativas.length}: ${opcaoTexto}`
+        );
+
+        botao.addEventListener("keydown", (evento) => {
+            if (["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"].includes(evento.key)) {
+                evento.preventDefault();
+                const proximoIndice =
+                    evento.key === "ArrowDown" || evento.key === "ArrowRight"
+                        ? (indiceOpcao + 1) % botoesOpcoes.length
+                        : (indiceOpcao - 1 + botoesOpcoes.length) % botoesOpcoes.length;
+                botoesOpcoes[proximoIndice].focus();
+            }
+        });
 
         botao.addEventListener("click", () => {
             respostasUsuario[questaoAtual] = indiceOpcao;
@@ -107,6 +122,7 @@ function renderizarPergunta() {
             }
 
             botaoAvancar.classList.remove("escondido");
+            botaoAvancar.focus();
         });
 
         botoesOpcoes.push(botao);
