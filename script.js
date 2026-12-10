@@ -1,8 +1,6 @@
-const telaTexto = document.getElementById("tela-texto");
 const telaQuiz = document.getElementById("tela-quiz");
 const telaResultado = document.getElementById("tela-resultado");
 
-const btnIniciar = document.getElementById("btn-iniciar");
 const btnRecomecar = document.getElementById("btn-recomecar");
 const progressoEl = document.getElementById("progresso");
 const textoPerguntaEl = document.getElementById("texto-pergunta");
@@ -10,30 +8,35 @@ const containerOpcoesEl = document.getElementById("container-opcoes");
 const pontuacaoFinalEl = document.getElementById("pontuacao-final");
 const botaoAvancar = document.getElementById("proxima-pergunta");
 const containerAcertos = document.getElementById("container-acertos");
+const textoLicao = document.getElementById("texto");
 
 const perguntas = [
     {
         pergunta: "Pergunta 1. Qual destes itens é uma necessidade para o Lucas?",
         alternativas: ["a) Uma capa nova para o celular", "b) O caderno para as aulas", "c) Um lanche na cantina"],
-        correta: 1
+        correta: 1,
+        texto: "Necessidades são aquilo de que você precisa para viver e estudar: alimentação, transporte para a escola, material escolar, remédios. Desejos são coisas que deixam a vida mais gostosa, mas que podem esperar: um tênis de marca, um fone novo, um lanche fora de casa."
     },
     {
         pergunta: "Pergunta 2. Qual atitude ajuda a separar necessidade de desejo antes de comprar?",
         alternativas: ["a) Comprar logo para não perder a promoção", "b) Esperar 48 horas e perguntar se precisa mesmo", "c) Comprar o que os amigos têm"],
-        correta: 1
+        correta: 1,
+        texto: "A mesma coisa pode ser necessidade para uma pessoa e desejo para outra. Um celular simples pode ser necessário para estudar; trocar de celular só porque saiu um modelo novo é um desejo."
     },
     {
         pergunta: "Pergunta 3. Bianca tem R$ 50,00 de mesada. Ela precisa pagar R$ 20,00 de condução nesta semana e quer um lanche de R$ 35,00. O que faz mais sentido?",
         alternativas: ["a) Comprar o lanche e ver depois como paga a condução", " b) Pagar a condução e usar o que sobra com o lanche ou guardar", "c) Pedir dinheiro emprestado para fazer os dois"],
-        correta: 1
+        correta: 1,
+        texto: 'Antes de comprar, faça duas perguntas: "Eu preciso disso agora?" e "O que acontece se eu esperar?". Esperar 48 horas antes de uma compra por impulso ajuda a decidir melhor e a guardar dinheiro para o que importa.'
     }
 ]
 
 let questaoAtual = 0;
 let respostasUsuario = [];
+iniciarQuiz();
 
 function mostrarTela(telaAtiva) {
-    [telaTexto, telaQuiz, telaResultado].forEach((tela) => {
+    [telaQuiz, telaResultado].forEach((tela) => {
         tela.classList.add("escondido");
     });
     telaAtiva.classList.remove("escondido");
@@ -52,6 +55,7 @@ function renderizarPergunta() {
     botaoAvancar.classList.add("escondido");
     progressoEl.textContent = `Pergunta ${questaoAtual + 1} de ${perguntas.length}`;
     textoPerguntaEl.textContent = itemAtual.pergunta;
+    textoLicao.textContent = itemAtual.texto;
     containerOpcoesEl.innerHTML = "";
 
     const botoesOpcoes = [];
@@ -121,5 +125,5 @@ botaoAvancar.addEventListener("click", () => {
         mostrarResultado();
     }
 });
-btnIniciar.addEventListener("click", iniciarQuiz);
+
 btnRecomecar.addEventListener("click", iniciarQuiz);
