@@ -122,7 +122,6 @@ function renderizarPergunta() {
                 mensagem.textContent = itemAtual.texto_correto;
                 containerMesangem.style.backgroundColor = "#BAFFD2";
             } else {
-                botao.classList.add("errada");
                 botoesOpcoes[itemAtual.correta].classList.add("correta");
                 mensagem.textContent = itemAtual.texto_errado;
                 botao.style.backgroundColor = "#F59D9A";

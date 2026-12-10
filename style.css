@@ -1,3 +1,5 @@
+/* Configurações gerais */
+
 * {
     box-sizing: border-box;
 }
@@ -38,6 +40,37 @@ section{
     align-items: center;
 }
 
+/* Configurações de botões */
+
+button{
+    min-width: 200px;
+    min-height: 60px;
+    font-size: larger;
+    border-radius: 16px;
+    margin: 3%;
+}
+
+button:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+button:disabled {
+    color: #000000;
+}
+
+#proxima-pergunta{
+    min-width: 350px;
+    min-height: 60px;
+    color: #FFFFFF;
+    font-size: larger;
+    border: #0F766E;
+    border-width: 1%;
+    border-style: dashed;
+    border-radius: 16px;
+    background-color: #0F766E;
+    margin: 3%;
+}
+
 #btn-continuar-trilha{
     min-width: 350px;
     min-height: 60px;
@@ -60,57 +93,16 @@ section{
     margin: 3%;
 }
 
-#proxima-pergunta{
-    min-width: 350px;
-    min-height: 60px;
-    color: #FFFFFF;
-    font-size: larger;
-    border: #0F766E;
-    border-width: 1%;
-    border-style: dashed;
-    border-radius: 16px;
-    background-color: #0F766E;
-    margin: 3%;
-}
-
-button{
-    min-width: 200px;
-    min-height: 60px;
-    font-size: larger;
-    border-radius: 16px;
-    margin: 3%;
-}
+/* Configuração para esconder divs e seções */
 
 .escondido{
     display: none;
 }
 
+/* Configurações de telas no geral */
+
 .quiz{
     display: flex;
-}
-
-#progresso{
-    color: #0F766E;
-    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-}
-
-.opcoes{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.opcoes button{
-    min-width: 350px;
-    max-width: 350px;
-}
-
-button:hover:not(:disabled) {
-    transform: scale(1.05);
-}
-
-button:disabled {
-    color: #000000;
 }
 
 .resultado{
@@ -122,36 +114,21 @@ button:disabled {
     min-height: 85vh;
 }
 
-#pontuacao-final{
-    color: #0F766E;
-    margin: 0;
-    margin-top: 24px;
+.barra-progresso-container {
+    width: 100%;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.25);
+    overflow: hidden;
 }
 
-.acertos{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.barra-progresso-preenchimento {
+    width: 0%;
+    height: 100%;
+    background-color: #FBBF24;
+    transition: width 0.3s ease;
 }
 
-.acertos hr{
-    min-width: 350px;
-}
-
-.correta{
-    border: 2px solid #0F7533;
-    border-radius: 16px;
-    background-color: #BAFFD2;
-}
-
-#container-mensagem{
-    min-width: 334px;
-    max-width: 334px;
-    border-radius: 16px;
-    background-color: #BAFFD2;
-    padding-left: 16px;
-    padding-right: 16px;
-}
+/* Configurações da tela de Quiz */
 
 .esquerda{
     display: flex;
@@ -182,6 +159,39 @@ button:disabled {
     border-radius: 16px;
 }
 
+.opcoes{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.opcoes button{
+    min-width: 350px;
+    max-width: 350px;
+}
+
+#progresso{
+    color: #0F766E;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+#container-mensagem{
+    min-width: 334px;
+    max-width: 334px;
+    border-radius: 16px;
+    background-color: #BAFFD2;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.correta{
+    border: 2px solid #0F7533;
+    border-radius: 16px;
+    background-color: #BAFFD2;
+}
+
+/* Configurações da tela de Resultados */
+
 .icone-conquista{
     width: 120px;
     height: 120px;
@@ -196,19 +206,23 @@ button:disabled {
     margin-top: 16px;
 }
 
-.barra-progresso-container {
-    width: 100%;
-    height: 6px;
-    background-color: rgba(255, 255, 255, 0.25);
-    overflow: hidden;
+#pontuacao-final{
+    color: #0F766E;
+    margin: 0;
+    margin-top: 24px;
 }
 
-.barra-progresso-preenchimento {
-    width: 0%;
-    height: 100%;
-    background-color: #FBBF24;
-    transition: width 0.3s ease;
+.acertos{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
+
+.acertos hr{
+    min-width: 350px;
+}
+
+/* Configurações para dispositivos com telas menores */
 
 @media (max-width: 768px) {
     .conteudo-header {
