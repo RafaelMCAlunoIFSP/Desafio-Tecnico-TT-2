@@ -8,14 +8,20 @@
 
 ---
 
-1. No repositório do projeto no GitHub, vá em Settings (Configurações) -> Pages (menu lateral esquerdo).
-2. Em Build and deployment -> Source, deixe Deploy from a branch.
-3. Em Branch, selecione main e a pasta / (root), depois clique em Save.
-4. Após alguns instantes, o próprio GitHub exibirá o link público do seu site no topo dessa página.
+1. No repositório do projeto no GitHub, vá em Deployments na direita da tela.
+2. Clique em "github-pages" e será redirecionado para outra aba.
+3. Nessa outra aba, acesse esse link: https://rafaelmcalunoifsp.github.io/Desafio-Tecnico-TT-2/
 
 ---
 
-## Decisões tomadas;
+## Decisões tomadas
+
+* **Arquitetura em Single Page Application**
+* **Responsividade em computador e celular**
+* **Integridade com o mockup**
+* **Títulos alternativos em imagens e ícones**
+* **Rótulos e regiões identificadas nos elementos**
+* **Navegação por teclado na tela de Quiz**
 
 ## Melhorias de acessibilidade (Parte 2);
 
