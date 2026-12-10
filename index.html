@@ -12,7 +12,7 @@
     <header>
         <div class="conteudo-header">
             <nav><b>EduMind$</b></nav>
-            <p id="texto-header">Trilha Primeiros passos · Conteúdo</p>
+            <p id="texto-header">Trilha Primeiros passos · Lição 3 de 8</p>
         </div>
     </header>
 
@@ -40,18 +40,23 @@
         </section>
 
         <section id="tela-quiz" class="escondido">
-            <div>
+            <div class="quiz">
                 <h1>Necessidade ou desejo?</h1>
-                <p id="progresso"></p>
-                <h2 id="texto-pergunta"></h2>
+                <h3 id="progresso"></h3>
+                <h3 id="texto-pergunta"></h3>
                 <div id="container-opcoes" class="opcoes"></div>
+                <button id="proxima-pergunta" class="escondido">Próxima pergunta</button>
             </div>
         </section>
 
         <section id="tela-resultado" class="escondido">
-            <h2>Resultado Final</h2>
-            <p id="pontuacao-final"></p>
-            <button id="btn-recomecar">Jogar novamente</button>
+            <div class="resultado">
+                <h2>Resultado Final</h2>
+                <p id="pontuacao-final"></p>
+                <div id="container-acertos" class="acertos"></div>
+                <button id="btn-continuar-trilha">Continuar a trilha</button>
+                <button id="btn-recomecar">Refazer o quiz</button>
+            </div>
         </section>
     </main>
 

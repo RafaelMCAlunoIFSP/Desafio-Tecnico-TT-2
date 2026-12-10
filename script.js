@@ -8,6 +8,8 @@ const progressoEl = document.getElementById("progresso");
 const textoPerguntaEl = document.getElementById("texto-pergunta");
 const containerOpcoesEl = document.getElementById("container-opcoes");
 const pontuacaoFinalEl = document.getElementById("pontuacao-final");
+const botaoAvancar = document.getElementById("proxima-pergunta");
+const containerAcertos = document.getElementById("container-acertos");
 
 const perguntas = [
     {
@@ -28,7 +30,7 @@ const perguntas = [
 ]
 
 let questaoAtual = 0;
-let acertos = Array.from({ length: perguntas.length }, () => false);
+let respostasUsuario = [];
 
 function mostrarTela(telaAtiva) {
     [telaTexto, telaQuiz, telaResultado].forEach((tela) => {
@@ -39,7 +41,7 @@ function mostrarTela(telaAtiva) {
 
 function iniciarQuiz() {
     questaoAtual = 0;
-    acertos = Array.from({ length: perguntas.length }, () => false);
+    respostasUsuario = [];
     mostrarTela(telaQuiz);
     renderizarPergunta();
 }
@@ -47,36 +49,77 @@ function iniciarQuiz() {
 function renderizarPergunta() {
     const itemAtual = perguntas[questaoAtual];
 
+    botaoAvancar.classList.add("escondido");
     progressoEl.textContent = `Pergunta ${questaoAtual + 1} de ${perguntas.length}`;
     textoPerguntaEl.textContent = itemAtual.pergunta;
     containerOpcoesEl.innerHTML = "";
 
+    const botoesOpcoes = [];
+
     itemAtual.alternativas.forEach((opcaoTexto, indiceOpcao) => {
         const botao = document.createElement("button");
+        botao.type = "button";
         botao.textContent = opcaoTexto;
 
         botao.addEventListener("click", () => {
+            respostasUsuario[questaoAtual] = indiceOpcao;
+
+            botoesOpcoes.forEach((btn) => {
+                btn.disabled = true;
+            })
+
             if (indiceOpcao === itemAtual.correta) {
-                acertos[questaoAtual] = true;
-            }
-
-            questaoAtual++;
-
-            if (questaoAtual < perguntas.length) {
-                renderizarPergunta();
+                botao.classList.add("correta");
             } else {
-                mostrarResultado();
+                botao.classList.add("errada");
+                botoesOpcoes[itemAtual.correta].classList.add("correta");
             }
+
+            botaoAvancar.classList.remove("escondido");
         });
 
+        botoesOpcoes.push(botao);
         containerOpcoesEl.appendChild(botao);
   });
 }
 
 function mostrarResultado() {
-    pontuacaoFinalEl.textContent = `Você acertou ${acertos.filter(Boolean).length} de ${perguntas.length} perguntas.`;
+    const totalAcertos = perguntas.reduce((total, item, i) => {
+        return respostasUsuario[i] === item.correta ? total + 1 : total;
+    }, 0);
+
+    pontuacaoFinalEl.textContent = `Você acertou ${totalAcertos} de ${perguntas.length} perguntas.`;
+    containerAcertos.innerHTML = "";
+
+    perguntas.forEach((item, i) => {
+        const escolhida = respostasUsuario[i];
+        const acertou = escolhida === item.correta;
+
+        const bloco = document.createElement("div");
+        bloco.classList.add("item-analise", acertou ? "acertou" : "errou");
+
+        const status = document.createElement("p");
+        status.textContent = `Pergunta ${i + 1}: ${acertou ? "Acertou" : "Errou"}`;
+
+        const separador = document.createElement("hr");
+
+        bloco.appendChild(status);
+        bloco.appendChild(separador);
+
+        containerAcertos.appendChild(bloco);
+    });
+
     mostrarTela(telaResultado);
 }
 
+botaoAvancar.addEventListener("click", () => {
+    questaoAtual++;
+
+    if(questaoAtual < perguntas.length) {
+        renderizarPergunta();
+    } else {
+        mostrarResultado();
+    }
+});
 btnIniciar.addEventListener("click", iniciarQuiz);
 btnRecomecar.addEventListener("click", iniciarQuiz);

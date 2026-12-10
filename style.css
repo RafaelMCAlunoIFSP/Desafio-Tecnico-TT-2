@@ -45,9 +45,9 @@ section{
     color: #143633;
 }
 
-button{
-    min-width: 200px;
-    min-height: 75px;
+#btn-iniciar{
+    min-width: 350px;
+    min-height: 60px;
     color: #FFFFFF;
     font-size: larger;
     border: #0F766E;
@@ -58,11 +58,105 @@ button{
     margin: 3%;
 }
 
+#btn-continuar-trilha{
+    min-width: 350px;
+    min-height: 60px;
+    color: #FFFFFF;
+    font-size: larger;
+    border: #0F766E;
+    border-width: 1%;
+    border-style: dashed;
+    border-radius: 16px;
+    background-color: #0F766E;
+    margin: 3%;
+}
+
+#btn-recomecar{
+    min-width: 350px;
+    color: #0F766E;
+    background-color: #FFFFFF;
+    border: 2px solid #0F766E;
+    border-radius: 16px;
+    margin: 3%;
+}
+
+#proxima-pergunta{
+    min-width: 350px;
+    min-height: 60px;
+    color: #FFFFFF;
+    font-size: larger;
+    border: #0F766E;
+    border-width: 1%;
+    border-style: dashed;
+    border-radius: 16px;
+    background-color: #0F766E;
+    margin: 3%;
+}
+
+button{
+    min-width: 200px;
+    min-height: 60px;
+    font-size: larger;
+    border-radius: 16px;
+    margin: 3%;
+}
+
 button:hover{
-    background-color: #9AF5ED;
+    background-color: azure;
     color: #143633;
+}
+
+button:hover:disabled{
+    color: gray;
 }
 
 .escondido{
     display: none;
+}
+
+.quiz{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#progresso{
+    color: #0F766E;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.opcoes{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.opcoes button{
+    min-width: 350px;
+    max-width: 350px;
+}
+
+button:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+.resultado{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.acertos{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.acertos hr{
+    min-width: 350px;
 }
