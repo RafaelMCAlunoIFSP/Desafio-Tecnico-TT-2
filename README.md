@@ -51,7 +51,7 @@ e aperte em "Calcular".
 
 **Resultado obtido**: Guardando R$ 0,00 por semana, você atinge a meta "Fone de Ouvido" em Infinity semanas.
 
-**Gravidade**: Baixa (TALVEZ)
+**Gravidade**: Média
 
 **Dispositivo/Navegador usado**: Computador/Google Chrome
 
@@ -59,44 +59,43 @@ e aperte em "Calcular".
 
 **Defeito 3**: Responsividade Falha
 
-**Passo a passo**: Só de acessar o site no celular já é possível notar os defeitos.
+**Passo a passo**: Só de acessar o arquivo no navegador do celular já é possível notar o defeito.
 
-**Resultado esperado**: Header com tamanho completo, informações visíveis em qualquer resolução e containeres centralizado
+**Resultado esperado**: Informações visíveis em qualquer resolução e dispositivo.
 
-**Resultado obtido**: Header não chega até o fim horizontalmente, informações cortadas pela metade na resolução padrão e containeres
-descentralizados.
+**Resultado obtido**: Informações cortadas pela metade em dispositivos com telas menores, sendo necessário arrastar para o lado.
 
-**Gravidade**: Média (TALVEZ)
+**Gravidade**: Média
 
 **Dispositivo/Navegador usado**: Celular/Google Chrome
 
 ---
 
-**Defeito 4**: 
+**Defeito 4**: Header Limitado
 
-**Passo a passo**: 
+**Passo a passo**: Abra o arquivo num celular, e então arraste a tela para os lados.
 
-**Resultado esperado**: 
+**Resultado esperado**: Header estar completo do começo até o fim horizontalmente.
 
-**Resultado obtido**: 
+**Resultado obtido**: Header está incompleto em dispositivos com telas menores.
 
-**Gravidade**: 
+**Gravidade**: Baixa
 
-**Dispositivo/Navegador usado**: 
+**Dispositivo/Navegador usado**: Celular/Google Chrome
 
 ---
 
-**Defeito 5**: 
+**Defeito 5**: Limpar pela metade
 
-**Passo a passo**: 
+**Passo a passo**: Coloque qualquer nome na área do "Nome da meta", qualquer valor em "Valor da meta", qualquer valor em "Quanto você guarda por semana", aperte em "Calcular" e depois em "Limpar".
 
-**Resultado esperado**: 
+**Resultado esperado**: Limpar apaga todos os valores dos `inputs` e o resultado.
 
-**Resultado obtido**: 
+**Resultado obtido**: Limpar apaga todos os valores dos `inputs` mas não apaga o resultado anterior.
 
-**Gravidade**: 
+**Gravidade**: Baixa
 
-**Dispositivo/Navegador usado**: 
+**Dispositivo/Navegador usado**: Computador/Google Chrome
 
 ## Declaração de uso de inteligência artificial
 Usei IA neste desafio? (X) Sim ( ) Não
@@ -112,5 +111,3 @@ Usei IA neste desafio? (X) Sim ( ) Não
 | Parte 2 | Gemini 4 Hydrogen | Entender títulos alternativos nos elementos | Conferi o que eram títulos alternativos, como se aplicava no HTML e como se alterava com dados existentes no JS |
 
 | Parte 2 | Gemini 4 Hydrogen | Adicionar navegação por teclado | Por mais que já fosse possível anteriormente apenas usando **Tab**, conferi se era possível deixar ainda mais acessível de outra forma, ou seja, com as setinhas do teclado. |
-
-Prompts principais (opcional): [cole aqui ou indique um link]
