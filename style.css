@@ -82,8 +82,6 @@ button{
 
 .quiz{
     display: flex;
-    flex-direction: column;
-    align-items: center;
 }
 
 #progresso{
@@ -140,4 +138,33 @@ button:disabled {
     background-color: #BAFFD2;
     padding-left: 16px;
     padding-right: 16px;
+}
+
+.esquerda{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 50%;
+    padding-right: 30px;
+}
+
+.direita{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-left: 30px;
+}
+
+.imagem{
+    width: 100%;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #9AF5ED;
+    color: #0F766E;
+    border: #0F766E;
+    border-width: 1%;
+    border-style: dashed;
+    border-radius: 16px;
 }
