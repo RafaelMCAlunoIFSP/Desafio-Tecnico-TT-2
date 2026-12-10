@@ -33,31 +33,6 @@ section{
     align-items: center;
 }
 
-.texto{
-    margin-top: 2%;
-    padding: 2%;
-    border: #0F766E;
-    border-width: 1%;
-    border-style: dashed;
-    border-radius: 32px;
-    background-color: #9AF5ED;
-    font-size: large;
-    color: #143633;
-}
-
-#btn-iniciar{
-    min-width: 350px;
-    min-height: 60px;
-    color: #FFFFFF;
-    font-size: larger;
-    border: #0F766E;
-    border-width: 1%;
-    border-style: dashed;
-    border-radius: 16px;
-    background-color: #0F766E;
-    margin: 3%;
-}
-
 #btn-continuar-trilha{
     min-width: 350px;
     min-height: 60px;
@@ -101,15 +76,6 @@ button{
     margin: 3%;
 }
 
-button:hover{
-    background-color: azure;
-    color: #143633;
-}
-
-button:hover:disabled{
-    color: gray;
-}
-
 .escondido{
     display: none;
 }
@@ -141,7 +107,7 @@ button:hover:not(:disabled) {
 }
 
 button:disabled {
-    cursor: not-allowed;
+    color: #000000;
 }
 
 .resultado{
@@ -159,4 +125,19 @@ button:disabled {
 
 .acertos hr{
     min-width: 350px;
+}
+
+.correta{
+    border: 2px solid #0F7533;
+    border-radius: 16px;
+    background-color: #BAFFD2;
+}
+
+#container-mensagem{
+    min-width: 334px;
+    max-width: 334px;
+    border-radius: 16px;
+    background-color: #BAFFD2;
+    padding-left: 16px;
+    padding-right: 16px;
 }

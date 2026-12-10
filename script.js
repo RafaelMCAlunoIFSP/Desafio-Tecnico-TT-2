@@ -9,25 +9,33 @@ const pontuacaoFinalEl = document.getElementById("pontuacao-final");
 const botaoAvancar = document.getElementById("proxima-pergunta");
 const containerAcertos = document.getElementById("container-acertos");
 const textoLicao = document.getElementById("texto");
+const mensagem = document.getElementById("mensagem");
+const containerMesangem = document.getElementById("container-mensagem");
 
 const perguntas = [
     {
         pergunta: "Pergunta 1. Qual destes itens é uma necessidade para o Lucas?",
         alternativas: ["a) Uma capa nova para o celular", "b) O caderno para as aulas", "c) Um lanche na cantina"],
         correta: 1,
-        texto: "Necessidades são aquilo de que você precisa para viver e estudar: alimentação, transporte para a escola, material escolar, remédios. Desejos são coisas que deixam a vida mais gostosa, mas que podem esperar: um tênis de marca, um fone novo, um lanche fora de casa."
+        texto: "Necessidades são aquilo de que você precisa para viver e estudar: alimentação, transporte para a escola, material escolar, remédios. Desejos são coisas que deixam a vida mais gostosa, mas que podem esperar: um tênis de marca, um fone novo, um lanche fora de casa.",
+        texto_correto: "Acertou! O caderno é essencial para os estudos.",
+        texto_errado: "Ainda não. Esse item pode esperar; o caderno é essencial para os estudos."
     },
     {
         pergunta: "Pergunta 2. Qual atitude ajuda a separar necessidade de desejo antes de comprar?",
         alternativas: ["a) Comprar logo para não perder a promoção", "b) Esperar 48 horas e perguntar se precisa mesmo", "c) Comprar o que os amigos têm"],
         correta: 1,
-        texto: "A mesma coisa pode ser necessidade para uma pessoa e desejo para outra. Um celular simples pode ser necessário para estudar; trocar de celular só porque saiu um modelo novo é um desejo."
+        texto: "A mesma coisa pode ser necessidade para uma pessoa e desejo para outra. Um celular simples pode ser necessário para estudar; trocar de celular só porque saiu um modelo novo é um desejo.",
+        texto_correto: "Isso! Esperar ajuda a evitar compras por impulso.",
+        texto_errado: "Ainda não. Dar um tempo antes de comprar ajuda a decidir melhor."
     },
     {
         pergunta: "Pergunta 3. Bianca tem R$ 50,00 de mesada. Ela precisa pagar R$ 20,00 de condução nesta semana e quer um lanche de R$ 35,00. O que faz mais sentido?",
         alternativas: ["a) Comprar o lanche e ver depois como paga a condução", " b) Pagar a condução e usar o que sobra com o lanche ou guardar", "c) Pedir dinheiro emprestado para fazer os dois"],
         correta: 1,
-        texto: 'Antes de comprar, faça duas perguntas: "Eu preciso disso agora?" e "O que acontece se eu esperar?". Esperar 48 horas antes de uma compra por impulso ajuda a decidir melhor e a guardar dinheiro para o que importa.'
+        texto: 'Antes de comprar, faça duas perguntas: "Eu preciso disso agora?" e "O que acontece se eu esperar?". Esperar 48 horas antes de uma compra por impulso ajuda a decidir melhor e a guardar dinheiro para o que importa.',
+        texto_correto: "Muito bem! Primeiro a necessidade, depois o desejo.",
+        texto_errado: "Ainda não. A condução é uma necessidade e vem antes do lanche."
     }
 ]
 
@@ -57,6 +65,8 @@ function renderizarPergunta() {
     textoPerguntaEl.textContent = itemAtual.pergunta;
     textoLicao.textContent = itemAtual.texto;
     containerOpcoesEl.innerHTML = "";
+    mensagem.textContent = "";
+    containerMesangem.classList.add("escondido");
 
     const botoesOpcoes = [];
 
@@ -67,6 +77,7 @@ function renderizarPergunta() {
 
         botao.addEventListener("click", () => {
             respostasUsuario[questaoAtual] = indiceOpcao;
+            containerMesangem.classList.remove("escondido");
 
             botoesOpcoes.forEach((btn) => {
                 btn.disabled = true;
@@ -74,9 +85,15 @@ function renderizarPergunta() {
 
             if (indiceOpcao === itemAtual.correta) {
                 botao.classList.add("correta");
+                mensagem.textContent = itemAtual.texto_correto;
+                containerMesangem.style.backgroundColor = "#BAFFD2";
             } else {
                 botao.classList.add("errada");
                 botoesOpcoes[itemAtual.correta].classList.add("correta");
+                mensagem.textContent = itemAtual.texto_errado;
+                botao.style.backgroundColor = "#F59D9A";
+                botao.style.border = "2px solid #75130F";
+                containerMesangem.style.backgroundColor = "#F59D9A";
             }
 
             botaoAvancar.classList.remove("escondido");
